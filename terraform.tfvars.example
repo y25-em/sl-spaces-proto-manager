@@ -1,0 +1,3 @@
+spacelift_api_key_endpoint = "https://xxx.app.spacelift.io"
+spacelift_api_key_id       = ""
+spacelift_api_key_secret   = ""
