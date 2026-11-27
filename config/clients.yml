@@ -1,0 +1,20 @@
+clients:
+  Client_A:
+    services:
+      - Research
+      - Clinical
+  Client_B:
+    services:
+      - Fleet
+      - Support
+      - Operations
+      - Design
+  Client_C:
+    services:
+      - Cybersecurity
+      - Governance
+      - Compliance
+  Client_D:
+    services:
+      - Distribution
+      - Marketing
