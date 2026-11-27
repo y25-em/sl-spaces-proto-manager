@@ -1,5 +1,5 @@
-variable "client_name" {
-  description = "Name of the client Space created under root."
+variable "parent_space_id" {
+  description = "ID of the client Space under which service Spaces are created."
   type        = string
 }
 

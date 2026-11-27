@@ -1,20 +1,21 @@
 clients:
   Client_A:
+    management_type: managed
     services:
       - Research
       - Clinical
   Client_B:
+    management_type: managed
     services:
       - Fleet
       - Support
       - Operations
       - Design
   Client_C:
+    management_type: managed
     services:
       - Cybersecurity
       - Governance
       - Compliance
   Client_D:
-    services:
-      - Distribution
-      - Marketing
+    management_type: self
