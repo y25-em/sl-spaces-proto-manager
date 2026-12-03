@@ -21,3 +21,15 @@ resource "spacelift_role_attachment" "manager_root_admin" {
   role_id  = data.spacelift_role.space_admin.id
   space_id = "root"
 }
+
+resource "spacelift_environment_variable" "github_integration_namespace" {
+  stack_id = spacelift_stack.manager.id
+  name     = "TF_VAR_github_integration_namespace"
+  value    = var.github_integration_namespace
+}
+
+resource "spacelift_environment_variable" "github_integration_id" {
+  stack_id = spacelift_stack.manager.id
+  name     = "TF_VAR_github_integration_id"
+  value    = var.github_integration_id
+}

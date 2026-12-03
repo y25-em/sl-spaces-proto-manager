@@ -14,13 +14,13 @@ Creates each client Space and applies the shared defaults for `managed` clients.
    terraform -chdir=bootstrap apply
    ```
 
-4. Edit `config/clients.yml`. Use `management_type: managed` with a `services` list for group-managed Spaces, or `management_type: self` for a client that will manage its own child Spaces.
+4. Edit `config/clients.yml`. Use `management_type: managed` with a `services` list for group-managed Spaces, or `management_type: self` with a `repository` for a client that will manage its own child Spaces. The manager creates a stack linked to that repository.
 
-   The manager creates root client Spaces and default child Spaces for `managed` clients.
+   The manager creates root client Spaces and default child Spaces for `managed` clients. For `self` clients, it also creates a stack in the client Space and grants it `Space Admin`.
 
 ## Set up a self-managed client
 
 1. In Spacelift, enable **Organization settings → Access control center → Spaces → Allow space admins to create and edit child spaces**.
-2. Read the client's Space ID from the `Spaces Manager` stack outputs. The client stack uses Spacelift's run token; attach the `Space Admin` role to it in the client Space.
+2. Read the client's Space ID from the `Spaces Manager` stack outputs. The client stack uses Spacelift's run token.
 
 3. Continue with the [client repository](https://github.com/y25-em/sl-spaces-proto-client).

@@ -6,6 +6,11 @@ locals {
     for name, client in local.clients : name => client
     if client.management_type == "managed"
   }
+
+  self_managed_clients = {
+    for name, client in local.clients : name => client
+    if client.management_type == "self"
+  }
 }
 
 resource "spacelift_space" "client" {
