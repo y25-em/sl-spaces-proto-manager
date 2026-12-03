@@ -1,3 +1,7 @@
+data "spacelift_role" "space_admin" {
+  slug = "space-admin"
+}
+
 resource "spacelift_stack" "self_managed_client" {
   for_each = local.self_managed_clients
 
@@ -18,6 +22,6 @@ resource "spacelift_role_attachment" "self_managed_client_space_admin" {
   for_each = local.self_managed_clients
 
   stack_id = spacelift_stack.self_managed_client[each.key].id
-  role_id  = spacelift_role.client_space_admin.id
+  role_id  = data.spacelift_role.space_admin.id
   space_id = spacelift_space.client[each.key].id
 }
