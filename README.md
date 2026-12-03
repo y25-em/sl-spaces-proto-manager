@@ -16,7 +16,7 @@ Creates a `Platform` Space under `root`, then creates client Spaces beneath it. 
 
 4. Edit `config/clients.yml`. Use `management_type: managed` with a `services` list for group-managed Spaces, or `management_type: self` with a `repository` for a client that will manage its own child Spaces. The manager creates a stack linked to that repository.
 
-   The manager creates `Platform` under `root`, client Spaces under `Platform`, and default child Spaces for `managed` clients. Attach shared policies and auto-attaches to `Platform` so clients inherit them. For `self` clients, the manager also creates a stack in the client Space and grants it a custom Space Admin role without `POLICY_DETACH`.
+   The manager creates `Platform` under `root`, client Spaces under `Platform`, and default child Spaces for `managed` clients. It creates a test Plan policy in `Platform` with `autoattach:*` so client stacks inherit it. For `self` clients, the manager also creates a stack in the client Space and grants it a custom Space Admin role without `POLICY_DETACH`.
 
 ## Set up a self-managed client
 
