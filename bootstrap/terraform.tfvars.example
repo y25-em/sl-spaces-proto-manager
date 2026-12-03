@@ -1,3 +1,5 @@
 spacelift_api_key_endpoint = "https://xxx.app.spacelift.io"
 spacelift_api_key_id       = ""
 spacelift_api_key_secret   = ""
+github_integration_namespace = "gh-account-or-org"
+github_integration_id        = "sl-gh-integration-id"
