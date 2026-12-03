@@ -1,6 +1,6 @@
 # Spacelift Spaces Manager
 
-Creates each client Space, applies the shared defaults for `managed` clients, and creates a client API key with a role scoped to that client's Space.
+Creates each client Space and applies the shared defaults for `managed` clients.
 
 ## Test the manager
 
@@ -16,11 +16,11 @@ Creates each client Space, applies the shared defaults for `managed` clients, an
 
 4. Edit `config/clients.yml`. Use `management_type: managed` with a `services` list for group-managed Spaces, or `management_type: self` for a client that will manage its own child Spaces.
 
-   The manager creates root client Spaces, default child Spaces for `managed` clients, and one API key per client. `self` clients receive `Space Admin`; `managed` clients receive `Space Reader` on their client Space.
+   The manager creates root client Spaces and default child Spaces for `managed` clients.
 
 ## Set up a self-managed client
 
 1. In Spacelift, enable **Organization settings → Access control center → Spaces → Allow space admins to create and edit child spaces**.
-2. Read the client's Space ID and API credentials from the `Spaces Manager` stack outputs.
+2. Read the client's Space ID from the `Spaces Manager` stack outputs. The client stack uses Spacelift's run token; attach the `Space Admin` role to it in the client Space.
 
 3. Continue with the [client repository](https://github.com/y25-em/sl-spaces-proto-client).
